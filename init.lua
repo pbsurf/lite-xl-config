@@ -225,8 +225,14 @@ if clangd then
     "--background-index", "--background-index-priority=low",
     "-j=1", "--pch-storage=disk", "--header-insertion=never"
   }
-  -- glibc builds only: clangd elsewhere (Windows) rejects it and exits
-  if PLATFORM == "Linux" then table.insert(command, "--malloc-trim") end
+  if PLATFORM == "Linux" then
+    -- glibc builds only: clangd elsewhere (Windows) rejects it and exits
+    table.insert(command, "--malloc-trim")
+    -- lets clangd ask g++ for its include paths: ~/.config/clangd/config.yaml
+    -- makes g++ the compiler for C++ files, so clangd sees the libstdc++ the
+    -- build uses rather than the newest GCC's, which clang picks
+    table.insert(command, "--query-driver=/usr/bin/*g++*")
+  end
   -- one malloc arena: with glibc's default (one per thread, up to 8 per core),
   -- memory each thread's parsing and indexing freed stays in its arena, and
   -- clangd on ~/maps/explore held 1.15 GB for 300 MB in use; with one, 510 MB,
