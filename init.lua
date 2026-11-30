@@ -101,6 +101,34 @@ for _, path in ipairs(code_fonts) do
   end
 end
 
+-- Fallbacks for characters a font lacks (Claude Code's ✳ spinner in a terminal
+-- tab's title, other dingbats, braille, arrows, ...), drawn as a box otherwise: the
+-- installed ones join the font's group, tried in order for each missing character.
+-- DejaVu on Linux (Debian's path; Sans after Sans Mono for code, which lacks braille),
+-- Segoe UI Symbol on Windows.
+local function with_fallbacks(font, paths)
+  -- on a reload of this file, the font may already be a group: start from its first
+  if type(font) == "table" then font = font[1] end
+  local group = { font }
+  for _, path in ipairs(paths) do
+    if system.get_file_info(path) then
+      table.insert(group, renderer.font.load(path, font:get_size()))
+    end
+  end
+  return #group > 1 and renderer.font.group(group) or font
+end
+local windows_fonts = (os.getenv("WINDIR") or "C:\\Windows") .. "\\Fonts\\"
+style.font = with_fallbacks(style.font, {
+  "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+  windows_fonts .. "seguisym.ttf",
+})
+style.big_font = style.font:copy(style.big_font:get_size())
+style.code_font = with_fallbacks(style.code_font, {
+  "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+  "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+  windows_fonts .. "seguisym.ttf",
+})
+
 -- customize fonts:
 -- style.font = renderer.font.load(DATADIR .. "/fonts/FiraSans-Regular.ttf", 14 * SCALE)
 -- style.code_font = renderer.font.load(DATADIR .. "/fonts/JetBrainsMono-Regular.ttf", 14 * SCALE)
