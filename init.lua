@@ -165,7 +165,7 @@ style.code_font = with_fallbacks(style.code_font, {
 -- config.plugins.detectindent = false
 
 -- The scale is the desktop's (its scale setting), or LITE_SCALE; set one here with
--- config.plugins.scale.default_scale = 2.0
+-- config.scale = 2.0
 -- no ctrl+wheel zoom
 config.plugins.scale.use_mousewheel = false
 
