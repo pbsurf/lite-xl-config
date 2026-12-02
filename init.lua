@@ -96,7 +96,7 @@ local code_fonts = {
 }
 for _, path in ipairs(code_fonts) do
   if system.get_file_info(path) then
-    style.code_font = renderer.font.load(path, 12 * SCALE)
+    style.code_font = renderer.font.load(path, 12)
     break
   end
 end
@@ -130,8 +130,8 @@ style.code_font = with_fallbacks(style.code_font, {
 })
 
 -- customize fonts:
--- style.font = renderer.font.load(DATADIR .. "/fonts/FiraSans-Regular.ttf", 14 * SCALE)
--- style.code_font = renderer.font.load(DATADIR .. "/fonts/JetBrainsMono-Regular.ttf", 14 * SCALE)
+-- style.font = renderer.font.load(DATADIR .. "/fonts/FiraSans-Regular.ttf", 14)
+-- style.code_font = renderer.font.load(DATADIR .. "/fonts/JetBrainsMono-Regular.ttf", 14)
 --
 -- DATADIR is the location of the installed Lite XL Lua code, default color
 -- schemes and fonts.
@@ -165,7 +165,6 @@ style.code_font = with_fallbacks(style.code_font, {
 -- config.plugins.detectindent = false
 
 -- or env var LITE_SCALE=2
-config.plugins.scale.mode = "ui"
 config.plugins.scale.default_scale = 2.0
 -- no ctrl+wheel zoom
 config.plugins.scale.use_mousewheel = false
