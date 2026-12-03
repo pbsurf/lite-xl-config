@@ -244,9 +244,9 @@ local function find_exe(name, candidates)
   end
 end
 
--- clangd for C/C++ (lsp plugin): LITE_CLANGD if set, else the one
--- addons.bat installs into tools\ here (Windows), else clangd from PATH; none: no setup,
--- rather than the lsp plugin retrying a missing server.
+-- clangd for C/C++ (lsp plugin): LITE_CLANGD if set, else one unzipped into
+-- tools\clangd here (see README.md), else clangd from PATH; none: no setup, rather
+-- than the lsp plugin retrying a missing server.
 -- Limited for this 2-core, swapless machine: one worker thread (background
 -- indexing ran two in parallel and exhausted memory on ~/maps/explore),
 -- low-priority indexing, and preambles on disk rather than in memory.

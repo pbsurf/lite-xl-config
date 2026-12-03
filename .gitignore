@@ -6,7 +6,7 @@ build/
 lpm/
 *.state
 
-# installed by lpm (addons.sh)
+# installed by the plugin manager (lpm): upstream add-ons in config.addons
 plugins/
 libraries/
 colors/
@@ -14,6 +14,6 @@ colors/
 # settings for this machine only (loaded by init.lua)
 local.lua
 
-# downloaded by addons.bat (clangd, the spellcheck dictionary)
+# clangd (see README.md), the spellcheck dictionary (spellcheck downloads it)
 tools/
 dictionaries/
