@@ -1,6 +1,7 @@
 -- The user module of a machine with the lite-xl checkout beside this directory
--- (development): lite-xl's recommended setup, data/configs/default/init.lua in the
--- checkout, with our add-ons from the checkout; then this machine's settings.
+-- (development): lite-xl's setup for C/C++ and Python development,
+-- data/configs/dev/init.lua in the checkout, with our add-ons from the checkout; then
+-- this machine's settings.
 
 local core = require "core"
 
@@ -13,7 +14,7 @@ core.add_addon_dir((os.getenv("LITE_BUILD") or EXEDIR) .. PATHSEP .. "addons")
 
 -- reload_module, so that it runs again with this file (on saving it, and on changing
 -- project)
-core.reload_module("configs.default")
+core.reload_module("configs.dev")
 
 -- Settings for this machine only (font paths, scale, git or clangd at another
 -- location), in local.lua beside this file: not in the repo. Last, so it can
