@@ -10,16 +10,28 @@ local common = require "core.common"
 
 ------------------------------ Plugins ---------------------------------------
 
--- ours are used from the lite-xl checkout beside this config (edits there take
--- effect on restart, nothing to copy), their native modules (libterminal) from a
--- build: LITE_BUILD's, else the one the editor runs from in place; first, so the
--- rest can require them. The upstream ones are installed here by addons.sh (lpm)
--- or addons.bat. All plugins load, like those in data/plugins, unless disabled
--- with config.plugins.<name> = false
-core.add_addon_dir(USERDIR .. PATHSEP .. ".." .. PATHSEP .. "lite-xl" .. PATHSEP .. "addons")
+-- the add-ons this config uses: ours (shipped with lite-xl in data/addons, where
+-- none is on unless listed here) are turned on; upstream ones found nowhere are
+-- installed by the plugin manager at the start, after asking. The others of ours
+-- stay off; plugin-manager:show lists them all, to turn on and off.
+config.addons = {
+  -- ours
+  "lsp", "lintplus", "widget", "shapes", "build", "debug", "cells", "repl",
+  "language_yaml", "hexview", "tab_switcher", "tab_overflow", "menubar", "headerbar",
+  "breadcrumbs", "highlight_selection", "search_ui", "navigate", "nerdicons",
+  "terminal", "spellcheck", "openurl", "gitfiles", "gitkit", "qtcreator", "autoinsert",
+  "lfautoinsert", "unsaved_lines", "paste_indent", "bracketmatch",
+  -- upstream's (and nerdicons' font, which it needs)
+  "language_make", "json",
+}
+
+-- where the lite-xl checkout is beside this config (development): ours from it
+-- instead (edits there take effect on restart), opt-in as data/addons is, and
+-- first, so they win; their native modules (libterminal, hunspell) from a build:
+-- LITE_BUILD's, else the one the editor runs from in place. Neither is there with
+-- a lite-xl package: then its data/addons.
+core.add_addon_dir(USERDIR .. PATHSEP .. ".." .. PATHSEP .. "lite-xl" .. PATHSEP .. "addons", { opt_in = true })
 core.add_addon_dir((os.getenv("LITE_BUILD") or EXEDIR) .. PATHSEP .. "addons")
--- the checkout's ones we don't use (addons.sh doesn't install them)
-config.plugins.minimap = false
 
 -- no toolbars under the file browser: the main one's buttons are in the menus,
 -- the build one's in the status bar's build menu
