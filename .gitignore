@@ -14,6 +14,6 @@ colors/
 # settings for this machine only (loaded by init.lua)
 local.lua
 
-# clangd (see README.md), the spellcheck dictionary (spellcheck downloads it)
+# tools configs.dev downloads (clangd), the spellcheck dictionary (spellcheck downloads it)
 tools/
 dictionaries/
